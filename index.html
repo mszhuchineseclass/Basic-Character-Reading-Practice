@@ -48,6 +48,7 @@ section.block{margin-bottom:26px}
   padding:14px 8px 10px;text-align:center;cursor:pointer;transition:.12s;font:inherit;color:inherit;
   box-shadow:0 2px 0 rgba(0,0,0,.04)}
 .tile:hover{border-color:var(--ink2);transform:translateY(-2px)}
+.tile .pic,.tile .han,.tile .ans{pointer-events:none}
 .tile .pic{display:block;font-size:1.6rem;line-height:1;margin-bottom:2px;filter:saturate(.95)}
 .tile .han{display:block;font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:2.9rem;
   font-weight:700;line-height:1.1;color:var(--ink)}
@@ -58,8 +59,8 @@ section.block{margin-bottom:26px}
 .tile .say{display:block;font-size:.78rem;min-height:2.4em;color:var(--muted);margin-top:6px}
 .tile.playing{border-color:var(--gold);background:#FFF8E6;box-shadow:0 0 0 4px rgba(200,144,32,.18)}
 .tile.got{background:#EFF8EF;border-color:#A9D3AB}
-.tile .mark{position:absolute;top:6px;right:7px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);
-  background:#fff;color:#C9BCA2;font-size:.8rem;line-height:21px;cursor:pointer;padding:0}
+.tile .mark{position:absolute;z-index:3;top:5px;right:6px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);
+  background:#fff;color:#C9BCA2;font-size:.9rem;line-height:25px;cursor:pointer;padding:0;text-align:center}
 .tile.got .mark{background:var(--ok);border-color:var(--ok);color:#fff}
 .sectools{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
 
@@ -91,6 +92,28 @@ section.block{margin-bottom:26px}
 .prog .meter i{display:block;height:100%;width:0;border-radius:999px;
   background:linear-gradient(90deg,var(--ink2),var(--gold));transition:width .3s}
 .prog b{color:var(--ink)}
+.steps{display:flex;gap:6px;border-bottom:3px solid var(--line);margin:22px 0 18px}
+.steps button{border:0;background:transparent;color:var(--muted);font:700 1rem var(--ui);cursor:pointer;
+  padding:8px 18px 10px;border-bottom:4px solid transparent;border-radius:10px 10px 0 0;margin-bottom:-3px;text-align:center}
+.steps button[aria-pressed="true"]{background:#E7F1F7;color:var(--ink2);border-bottom-color:var(--ink2)}
+.steps button:disabled{opacity:.6;cursor:default}
+.steps .sn{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#9AA9A0}
+.steps button[aria-pressed="true"] .sn{color:var(--ink2)}
+.steps .lock{display:none;font-size:.72rem;font-weight:700;color:#B26A00;margin-left:6px}
+.steps button:disabled .lock{display:inline}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.mcol{display:grid;gap:9px}
+.mcard{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;cursor:pointer;
+  font:inherit;color:inherit;text-align:left;transition:.12s;min-height:58px;display:flex;align-items:center;gap:10px}
+.mcard:hover{border-color:var(--ink2)}
+.mcard.sel{border-color:var(--ink2);background:#E7F1F7;box-shadow:0 0 0 3px rgba(29,90,134,.16)}
+.mcard.done{background:#EFF8EF;border-color:#A9D3AB;color:#2E6B33;cursor:default;opacity:.75}
+.mcard.bad{animation:shake .32s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mcard .z{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:1.9rem;font-weight:700;line-height:1}
+.mcard .p{font-size:.95rem;font-weight:700;color:var(--ink2)}
+.mcard .e{font-size:1rem}
+@media (max-width:560px){ .mcard{padding:10px;min-height:52px} .mcard .z{font-size:1.6rem} }
 /* overlays */
 .scrim{position:fixed;inset:0;background:rgba(36,30,23,.55);display:flex;align-items:center;justify-content:center;
   padding:16px;z-index:70;overflow:auto}
@@ -140,7 +163,8 @@ input.nm:focus{outline:none;border-color:var(--ink2)}
   <label class="rc-namelab">Student name 名字
     <input id="nm" autocomplete="off" placeholder="Enter your name"></label>
   <p><strong>基本字 Basic Character Reading Practice</strong></p>
-  <p class="rc-total">30/30<small>characters read out loud</small></p>
+  <p class="rc-total">30/30<small>characters</small></p>
+  <p><b>Task 1</b> 读出来 read out loud · 30/30 &nbsp;&nbsp; <b>Task 2</b> 配对 matched · 30/30</p>
   <p>门马人女子大小贝工刀力 · 口目心手足 · 山石田土木火水天雨日月夕 · 又寸</p>
   <p id="finishedAt"></p>
   <p class="muted">Add your name, then submit a <b>screenshot of this card</b> on <b>Canvas</b>.</p>
@@ -151,8 +175,9 @@ input.nm:focus{outline:none;border-color:var(--ink2)}
   <h3>作业 Homework · 看字读出来 Look at the character and read it</h3>
   <ul>
     <li>Look at the picture and the character and <b>say it out loud</b> (pinyin + meaning) → <b>tap it</b> to hear 祝老師 say it and check → tap the small circle to tick it ✓</li>
-    <li>Work through all <b>30 基本字 basic characters</b> — the ones from the picture slides.</li>
-    <li>All 30 ticked → your <b>完成卡 completion card</b> appears. Type your name, <b>screenshot it and turn it in on Canvas</b>.</li>
+    <li><b>Task 1 读出来:</b> work through all <b>30 基本字</b> — the ones from the picture slides.</li>
+    <li><b>Task 2 配对:</b> match every English word to its character card.</li>
+    <li>Both tasks done → your <b>完成卡 completion card</b> appears. Type your name, <b>screenshot it and turn it in on Canvas</b>.</li>
   </ul>
 </div>
 
@@ -161,9 +186,25 @@ input.nm:focus{outline:none;border-color:var(--ink2)}
 
 <p class="prog"><span class="meter"><i id="fill"></i></span><b id="count">0 / 30</b> ticked</p>
 
-<section class="block">
+<nav class="steps" id="stepnav">
+  <button data-step="1" aria-pressed="true"><span class="sn">Task 1</span>读出来 Read</button>
+  <button data-step="2" aria-pressed="false"><span class="sn">Task 2</span>配对 Match<span class="lock">locked</span></button>
+</nav>
+
+<section class="block" id="task1">
   <div class="head"><h2><span class="cn">基本字</span> Basic Characters</h2><span class="n" id="nAll"></span></div>
   <div id="rows"></div>
+</section>
+
+<section class="block" id="task2" hidden>
+  <div class="head"><h2><span class="cn">配对</span> Match the meaning</h2><span class="n" id="mInfo"></span></div>
+  <p class="sub" style="margin:0 0 14px">Tap an <b>English word</b>, then tap the <b>character card</b> that matches it.
+  Six at a time — get them all and the next six appear.</p>
+  <div class="matchwrap">
+    <div class="mcol" id="mEn"></div>
+    <div class="mcol" id="mZh"></div>
+  </div>
+  <p class="prog" style="margin-top:18px"><span class="meter"><i id="mFill"></i></span><b id="mCount">0 / 30</b> matched</p>
 </section>
 </div>
 
@@ -236,6 +277,7 @@ function render(){
   $('rows').innerHTML=GROUPS.map(g=>'<div class="row"><div class="lab">'+[...g[0]].join(' ')+'</div><div class="tiles">'+
     g[1].map(x=>tile(x[0],x[1],x[2],x[3])).join('')+'</div></div>').join('');
   $('nAll').textContent=ALL.length+' characters';
+  wireMatch();
   paint();
 }
 function paint(){
@@ -244,7 +286,8 @@ function paint(){
     t.classList.toggle('got',on); if(on){ n++; t.classList.add('open') } });
   $('fill').style.width=(100*n/ALL.length)+'%';
   $('count').textContent=n+' / '+ALL.length;
-  const all=n===ALL.length;
+  lockStep();
+  const all = n===ALL.length && t2done();
   if(all && $('receipt').hidden){
     $('receipt').hidden=false;
     $('finishedAt').textContent='Completed '+new Date().toLocaleString();
@@ -265,6 +308,72 @@ document.body.addEventListener('click',e=>{
   setTimeout(()=>t.classList.remove('playing'),900);
   speak(t.dataset.l);
 });
+
+/* ---- Task 2 · matching ---- */
+const PAIRS=GROUPS.flatMap(g=>g[1]);                 // [ch, pinyin, english, pic]
+const mGet=()=>{ try{ const v=JSON.parse(localStorage.getItem('bc-match')||'[]'); return new Set(Array.isArray(v)?v:[]) }catch(e){ return new Set() } };
+const mSet=s=>{ try{ localStorage.setItem('bc-match',JSON.stringify([...s])) }catch(e){} };
+let batch=[], pickEn=null, pickZh=null;
+
+function t1done(){ return Object.keys(gGet()).length===ALL.length }
+function t2done(){ return mGet().size===PAIRS.length }
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]] } return a }
+
+function dealMatch(){
+  const got=mGet(), left=PAIRS.filter(p=>!got.has(p[0]));
+  if(!left.length){ $('mEn').innerHTML='<p style="color:var(--ok);font-weight:700">全部配对完成！All matched 🎉</p>';
+    $('mZh').innerHTML=''; mPaint(); return }
+  batch=shuffle(left).slice(0,6);
+  $('mEn').innerHTML=shuffle(batch).map(p=>
+    '<button class="mcard" data-en="'+p[0]+'"><span class="e">'+p[2]+'</span></button>').join('');
+  $('mZh').innerHTML=shuffle(batch).map(p=>
+    '<button class="mcard" data-zh="'+p[0]+'"><span class="z">'+p[0]+'</span><span class="p">'+p[1]+'</span></button>').join('');
+  pickEn=pickZh=null; mPaint();
+}
+function mPaint(){
+  const n=mGet().size;
+  $('mFill').style.width=(100*n/PAIRS.length)+'%';
+  $('mCount').textContent=n+' / '+PAIRS.length;
+  $('mInfo').textContent=n+' of '+PAIRS.length+' matched';
+  paint();
+}
+function tryPair(){
+  if(!pickEn||!pickZh) return;
+  const a=pickEn, b=pickZh;
+  if(a.dataset.en===b.dataset.zh){
+    const got=mGet(); got.add(a.dataset.en); mSet(got);
+    [a,b].forEach(x=>{ x.classList.remove('sel'); x.classList.add('done'); x.disabled=true });
+    pickEn=pickZh=null; mPaint();
+    if([...$('mEn').querySelectorAll('.mcard')].every(x=>x.classList.contains('done'))) setTimeout(dealMatch,650);
+  }else{
+    [a,b].forEach(x=>{ x.classList.add('bad'); setTimeout(()=>x.classList.remove('bad','sel'),340) });
+    pickEn=pickZh=null;
+  }
+}
+function wireMatch(){
+  ['mEn','mZh'].forEach(id=>$(id).addEventListener('click',e=>{
+    const c=e.target.closest('.mcard'); if(!c||c.classList.contains('done')) return;
+    const en=id==='mEn';
+    const cur=en?pickEn:pickZh; if(cur) cur.classList.remove('sel');
+    c.classList.add('sel'); if(en) pickEn=c; else pickZh=c;
+    if(en && pickZh) speak(c.dataset.en);
+    tryPair();
+  }));
+}
+
+/* ---- steps ---- */
+function step(n){
+  if(n===2 && !t1done()) return;
+  $('task1').hidden = n!==1; $('task2').hidden = n!==2;
+  document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.step==String(n)?'true':'false'));
+  if(n===2 && !$('mEn').children.length) dealMatch();
+}
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>step(+b.dataset.step));
+function lockStep(){
+  const b=document.querySelector('.steps button[data-step="2"]');
+  b.disabled=!t1done();
+}
 
 /* ---- name ---- */
 try{ const v=localStorage.getItem('bc-name'); if(v) $('nm').value=v }catch(e){}

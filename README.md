@@ -6,7 +6,7 @@ The **30 basic characters** from *Basic characters with picture*, in Ms. Zhu's o
 
 **Ms. Zhu's Mandarin Classroom · 祝老師** · Arroyo High School, San Lorenzo USD
 
-## How students do it
+## Task 1 · 读出来 Read
 1. For each tile: look at the picture and the character, and **say it out loud** — pinyin + meaning.
 2. **Tap the character** to hear 祝老師 say it, and reveal the pinyin and meaning. Were they right?
 3. Tap the small circle to tick it ✓ — progress is saved on that device.
@@ -21,5 +21,5 @@ The **30 basic characters** from *Basic characters with picture*, in Ms. Zhu's o
    or Pages shows the README instead.
 2. **Settings → Pages →** Source: *Deploy from a branch*, Branch: **main**, Folder: **/ (root)**.
 
-> Ticks are stored under `bc-…`, separate from the pinyin homeworks, so the assignments never
+> Progress is stored under `bc-done` and `bc-match`, separate from the pinyin homeworks, so the assignments never
 > overwrite one another on the same GitHub Pages site.
